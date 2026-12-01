@@ -1,0 +1,115 @@
+[
+  {
+    "step": "1_health",
+    "method": "GET",
+    "path": "/health",
+    "http_status": 200,
+    "response": {
+      "status": "ok",
+      "service": "scene-reference-alpha-demo",
+      "model_version": "1.0",
+      "simulate_failure": false
+    }
+  },
+  {
+    "step": "2_search_synonym",
+    "method": "POST",
+    "path": "/search",
+    "request": {
+      "query": "киберпанк ливень мегаполис"
+    },
+    "http_status": 200,
+    "response": {
+      "status": "ok",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [
+        {
+          "item_id": "V002",
+          "score": 0.774597,
+          "prompt_text": "ночной город неон отражения дождь улица",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        },
+        {
+          "item_id": "V001",
+          "score": 0.707107,
+          "prompt_text": "неон дождь ночной город отражения мокрый асфальт",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        }
+      ],
+      "human_decision_required": true
+    }
+  },
+  {
+    "step": "3_select_feedback",
+    "method": "POST",
+    "path": "/feedback",
+    "request": {
+      "record_id": "V002",
+      "action": "select",
+      "actor": "designer_demo"
+    },
+    "http_status": 200,
+    "response": {
+      "status": "recorded",
+      "model_updated": false,
+      "human_decision_required": true,
+      "feedback": {
+        "record_id": "V002",
+        "action": "select",
+        "actor": "designer_demo",
+        "proposed_description": null,
+        "reason": null,
+        "review_status": "recorded"
+      }
+    }
+  },
+  {
+    "step": "4_empty_query_error",
+    "method": "POST",
+    "path": "/search",
+    "request": {
+      "query": "   "
+    },
+    "http_status": 400,
+    "response": {
+      "error": "empty_query",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "step": "5_no_matches",
+    "method": "POST",
+    "path": "/search",
+    "request": {
+      "query": "neon rain night city"
+    },
+    "http_status": 200,
+    "response": {
+      "status": "no_matches",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "step": "6_fallback_mode",
+    "method": "POST",
+    "path": "/search",
+    "request": {
+      "query": "киберпанк ливень мегаполис"
+    },
+    "http_status": 200,
+    "response": {
+      "status": "no_matches",
+      "model": "tfidf_fallback",
+      "model_version": "1.0",
+      "results": [],
+      "human_decision_required": true
+    }
+  }
+]

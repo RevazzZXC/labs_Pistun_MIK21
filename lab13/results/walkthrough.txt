@@ -1,0 +1,71 @@
+=== Lab 13 Walkthrough (1_health) | HTTP 200 ===
+{
+  "status": "ok",
+  "service": "scene-reference-alpha-demo",
+  "model_version": "1.0",
+  "simulate_failure": false
+}
+
+=== Lab 13 Walkthrough (2_search_synonym) | HTTP 200 ===
+{
+  "status": "ok",
+  "model": "tfidf+lexicon",
+  "model_version": "1.0",
+  "results": [
+    {
+      "item_id": "V002",
+      "score": 0.774597,
+      "prompt_text": "ночной город неон отражения дождь улица",
+      "source": "scene_pack_1.0",
+      "rights_status": "allowed"
+    },
+    {
+      "item_id": "V001",
+      "score": 0.707107,
+      "prompt_text": "неон дождь ночной город отражения мокрый асфальт",
+      "source": "scene_pack_1.0",
+      "rights_status": "allowed"
+    }
+  ],
+  "human_decision_required": true
+}
+
+=== Lab 13 Walkthrough (3_select_feedback) | HTTP 200 ===
+{
+  "status": "recorded",
+  "model_updated": false,
+  "human_decision_required": true,
+  "feedback": {
+    "record_id": "V002",
+    "action": "select",
+    "actor": "designer_demo",
+    "proposed_description": null,
+    "reason": null,
+    "review_status": "recorded"
+  }
+}
+
+=== Lab 13 Walkthrough (4_empty_query_error) | HTTP 400 ===
+{
+  "error": "empty_query",
+  "results": [],
+  "human_decision_required": true
+}
+
+=== Lab 13 Walkthrough (5_no_matches) | HTTP 200 ===
+{
+  "status": "no_matches",
+  "model": "tfidf+lexicon",
+  "model_version": "1.0",
+  "results": [],
+  "human_decision_required": true
+}
+
+=== Lab 13 Walkthrough (6_fallback_mode) | HTTP 200 ===
+{
+  "status": "no_matches",
+  "model": "tfidf_fallback",
+  "model_version": "1.0",
+  "results": [],
+  "human_decision_required": true
+}
