@@ -1,0 +1,18 @@
+{
+  "service_name": "scene-reference-retriever-hitl",
+  "model": "tfidf+lexicon",
+  "model_version": "1.0",
+  "lexicon_version": "1.0",
+  "data_version": "1.0-scene-refs",
+  "k": 3,
+  "min_query_chars": 1,
+  "max_query_chars": 300,
+  "max_body_bytes": 4096,
+  "allowed_access_statuses": ["allowed"],
+  "allowed_actions": ["select", "reject", "correct", "escalate"],
+  "allowed_actors": ["designer_demo", "archivist_demo"],
+  "feedback_log_path": "runtime/feedback.jsonl",
+  "external_paid_api": false,
+  "automatic_model_update": false,
+  "human_decision_required": true
+}

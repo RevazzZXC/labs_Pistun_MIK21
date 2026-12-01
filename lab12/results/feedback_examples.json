@@ -1,0 +1,68 @@
+[
+  {
+    "case": "correct_pending_review",
+    "http_status": 200,
+    "output": {
+      "status": "pending_review",
+      "model_updated": false,
+      "human_decision_required": true,
+      "original_record": {
+        "item_id": "V002",
+        "prompt_text": "ночной город неон отражения дождь улица",
+        "rights_status": "allowed"
+      },
+      "feedback": {
+        "record_id": "V002",
+        "action": "correct",
+        "actor": "designer_demo",
+        "proposed_description": "ночной город неон отражения дождь мокрая улица",
+        "reason": "уточнить покрытие улицы для ночной сцены",
+        "review_status": "pending_review"
+      }
+    }
+  },
+  {
+    "case": "escalate_pending_review",
+    "http_status": 200,
+    "output": {
+      "status": "pending_review",
+      "model_updated": false,
+      "human_decision_required": true,
+      "original_record": {
+        "item_id": "V003",
+        "prompt_text": "туман сосновый лес рассвет прохлада",
+        "rights_status": "allowed"
+      },
+      "feedback": {
+        "record_id": "V003",
+        "action": "escalate",
+        "actor": "designer_demo",
+        "proposed_description": null,
+        "reason": "нужно проверить статус записи и описание тумана",
+        "review_status": "pending_review"
+      }
+    }
+  },
+  {
+    "case": "select_recorded",
+    "http_status": 200,
+    "output": {
+      "status": "recorded",
+      "model_updated": false,
+      "human_decision_required": true,
+      "original_record": {
+        "item_id": "V002",
+        "prompt_text": "ночной город неон отражения дождь улица",
+        "rights_status": "allowed"
+      },
+      "feedback": {
+        "record_id": "V002",
+        "action": "select",
+        "actor": "designer_demo",
+        "proposed_description": null,
+        "reason": null,
+        "review_status": "recorded"
+      }
+    }
+  }
+]
