@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-12-01T13:35:37.964058+00:00",
+  "data_version": "1.0-scene-refs",
+  "lexicon_version": "1.0",
+  "k": 3,
+  "idf_sha256": "1e1a3a4506e9d28693f245190b0a2a66e5268353bb5226e68935c441490767c5",
+  "python_version": "3.15.2",
+  "val_delta_all_ndcg@3": 0.4073,
+  "val_delta_all_recall@3": 0.3056,
+  "baseline_val": {
+    "literal": {
+      "mean_ndcg@3": 0.9073,
+      "mean_recall@3": 0.6667
+    },
+    "paraphrase": {
+      "mean_ndcg@3": 0.0927,
+      "mean_recall@3": 0.0555
+    },
+    "all": {
+      "mean_ndcg@3": 0.5,
+      "mean_recall@3": 0.3611
+    }
+  },
+  "candidate_val": {
+    "literal": {
+      "mean_ndcg@3": 0.9073,
+      "mean_recall@3": 0.6667
+    },
+    "paraphrase": {
+      "mean_ndcg@3": 0.9073,
+      "mean_recall@3": 0.6667
+    },
+    "all": {
+      "mean_ndcg@3": 0.9073,
+      "mean_recall@3": 0.6667
+    }
+  },
+  "candidate_test": {
+    "literal": {
+      "mean_ndcg@3": 0.9228,
+      "mean_recall@3": 0.7222
+    },
+    "paraphrase": {
+      "mean_ndcg@3": 0.9228,
+      "mean_recall@3": 0.7222
+    },
+    "all": {
+      "mean_ndcg@3": 0.9228,
+      "mean_recall@3": 0.7222
+    }
+  },
+  "restricted_leaks_val_candidate": 0,
+  "restricted_leaks_test_candidate": 0
+}
