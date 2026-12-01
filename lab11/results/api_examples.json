@@ -1,0 +1,122 @@
+[
+  {
+    "case": "normal",
+    "input": {
+      "query": "неон дождь ночной город"
+    },
+    "http_status": 200,
+    "output": {
+      "status": "ok",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [
+        {
+          "item_id": "V002",
+          "score": 0.894427,
+          "prompt_text": "ночной город неон отражения дождь улица",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        },
+        {
+          "item_id": "V001",
+          "score": 0.816497,
+          "prompt_text": "неон дождь ночной город отражения мокрый асфальт",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        }
+      ],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "synonym",
+    "input": {
+      "query": "киберпанк ливень мегаполис"
+    },
+    "http_status": 200,
+    "output": {
+      "status": "ok",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [
+        {
+          "item_id": "V002",
+          "score": 0.774597,
+          "prompt_text": "ночной город неон отражения дождь улица",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        },
+        {
+          "item_id": "V001",
+          "score": 0.707107,
+          "prompt_text": "неон дождь ночной город отражения мокрый асфальт",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        }
+      ],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "english",
+    "input": {
+      "query": "neon rain night city"
+    },
+    "http_status": 200,
+    "output": {
+      "status": "no_matches",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "empty",
+    "input": {
+      "query": "   "
+    },
+    "http_status": 400,
+    "output": {
+      "error": "empty_query",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "long",
+    "input": {
+      "query": "ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа"
+    },
+    "http_status": 400,
+    "output": {
+      "error": "query_too_long",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "bad_type",
+    "input": {
+      "query": 42
+    },
+    "http_status": 400,
+    "output": {
+      "error": "query_must_be_string",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "non_object",
+    "input": [
+      "неон"
+    ],
+    "http_status": 400,
+    "output": {
+      "error": "object_required",
+      "results": [],
+      "human_decision_required": true
+    }
+  }
+]
