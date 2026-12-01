@@ -1,0 +1,10 @@
+# Примеры ограничений и сегментов деградации (`failure_examples.md`)
+
+1. **Запрос на неподдерживаемом языке (`"neon rain night city"` — `foreign_language_no_matches`):**
+   * **Фактический ответ:** `HTTP 200`, `status: "no_matches"`, `model: "tfidf+lexicon"`, `model_version: "1.0"`, `results: []`, `human_decision_required: true`. Словарь `lexicon v1.0` и корпус сцен ориентированы на русскоязычные описания, поэтому английский запрос не находит совпадений и честно возвращает `no_matches` без вымышленных карточек.
+2. **Пустой ввод (`"   "` — `empty_query`):**
+   * **Фактический ответ:** `HTTP 400`, `error: "empty_query"`, `results: []`, `human_decision_required: true`. Некорректный ввод отклоняется на этапе валидации до ранжирования.
+3. **Отключение словаря и резервный контур (`"киберпанк ливень мегаполис"` при `simulate_failure: true` — `fallback_without_lexicon`):**
+   * **Фактический ответ:** `HTTP 200`, `status: "no_matches"`, `model: "tfidf_fallback"`, `model_version: "1.0"`, `results: []`, `human_decision_required: true`. Без словарной нормализации исходные формы не переводятся в канонические токены каталога, и буквальный `TF-IDF` честно возвращает `no_matches` на модели `tfidf_fallback`.
+4. **Отрицание в запросе (`"не дождь неон город"` — `negation_limitation_check`):**
+   * **Фактический ответ:** `HTTP 200`, `status: "ok"`, `model: "tfidf+lexicon"`, `model_version: "1.0"`, `human_decision_required: true`, в выдачу попали карточки `V002` (`score: 0.774597`, `"ночной город неон отражения дождь улица"`) и `V001` (`score: 0.707107`, `"неон дождь ночной город отражения мокрый асфальт"`). Текущий токенизатор не учитывает отрицание (`не`) и ранжирует по совпадению токенов `дождь`, `неон`, `город` — это подтверждённое ограничение модели `TF-IDF`, проверяемое командой `python check_limitations.py` и сохраняемое в `results/limitation_examples.json`.

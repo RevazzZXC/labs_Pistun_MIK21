@@ -1,0 +1,59 @@
+[
+  {
+    "case": "empty_query",
+    "http_status": 400,
+    "output": {
+      "error": "empty_query",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "foreign_language_no_matches",
+    "http_status": 200,
+    "output": {
+      "status": "no_matches",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "fallback_without_lexicon",
+    "http_status": 200,
+    "output": {
+      "status": "no_matches",
+      "model": "tfidf_fallback",
+      "model_version": "1.0",
+      "results": [],
+      "human_decision_required": true
+    }
+  },
+  {
+    "case": "negation_limitation_check",
+    "http_status": 200,
+    "output": {
+      "status": "ok",
+      "model": "tfidf+lexicon",
+      "model_version": "1.0",
+      "results": [
+        {
+          "item_id": "V002",
+          "score": 0.774597,
+          "prompt_text": "ночной город неон отражения дождь улица",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        },
+        {
+          "item_id": "V001",
+          "score": 0.707107,
+          "prompt_text": "неон дождь ночной город отражения мокрый асфальт",
+          "source": "scene_pack_1.0",
+          "rights_status": "allowed"
+        }
+      ],
+      "human_decision_required": true
+    }
+  }
+]
